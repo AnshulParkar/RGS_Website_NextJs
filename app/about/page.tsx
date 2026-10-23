@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Award, Building2, Check, Clock, ExternalLink, Mail, Map as MapIcon, MapPin, Phone, UserRound, Users } from "lucide-react"
+import { ArrowRight, Award, Building2, Check, Clock, Download, ExternalLink, Eye, Mail, Map as MapIcon, MapPin, Phone, UserRound, Users } from "lucide-react"
 import { capabilities, company, fullAddress, notableProjects, profiles } from "@/lib/company"
 import { abs, breadcrumbs, jsonLd, orgId } from "@/lib/schema"
 import { PageHero } from "@/components/page-hero"
@@ -17,6 +17,15 @@ const projectImages: Record<string, string> = {
   "nmmc-vashi": "/assets/NMMCVashi.png",
   "income-tax-building": "/assets/IncomeTaxBuilding.png",
   "amanora-mall-pune": "/assets/AmanoraMallPune.png",
+}
+
+/** Owner-supplied visiting card (Oct 2026). Replace the files in public/ to update it. */
+const visitingCard = {
+  pdf: "/downloads/roop-glass-solutions-visiting-card.pdf",
+  fileName: "Roop-Glass-Solutions-Visiting-Card.pdf",
+  size: "235 KB",
+  front: "/assets/visiting-card/visiting-card-front.webp",
+  back: "/assets/visiting-card/visiting-card-back.webp",
 }
 
 export default function AboutPage() {
@@ -40,6 +49,10 @@ export default function AboutPage() {
           <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-slate-200 backdrop-blur"><strong className="text-white">{company.clientsServed}</strong> corporate, public sector &amp; institutional clients</span>
           <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-slate-200 backdrop-blur"><span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />{company.hoursText}</span>
         </div>
+        <a href={visitingCard.pdf} download={visitingCard.fileName} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-blue-50">
+          <Download className="h-4 w-4" aria-hidden="true" /> Download visiting card
+          <span className="font-normal text-slate-500">PDF</span>
+        </a>
       </PageHero>
 
       {/* Key facts — short, extractable statements */}
@@ -72,6 +85,39 @@ export default function AboutPage() {
             )
           })}
         </dl>
+      </section>
+
+      {/* Visiting card download */}
+      <section id="visiting-card" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
+        <div className="relative isolate grid items-center gap-10 overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:p-12">
+          <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">Visiting card</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Keep our details handy</h2>
+            <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">
+              Download the visiting card of {company.proprietor}, Proprietor of {company.name}. Both sides in one PDF, ready to save, print or share on WhatsApp.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href={visitingCard.pdf} download={visitingCard.fileName} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5">
+                <Download className="h-4 w-4" aria-hidden="true" /> Download PDF
+                <span className="text-sm font-normal text-blue-100">({visitingCard.size})</span>
+              </a>
+              <a href={visitingCard.pdf} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-blue-500/60 dark:hover:text-white">
+                <Eye className="h-4 w-4" aria-hidden="true" /> View card
+              </a>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:block lg:min-h-[360px] lg:py-6">
+            <figure className="overflow-hidden rounded-2xl shadow-xl shadow-slate-900/15 ring-1 ring-black/5 dark:ring-white/10 lg:relative lg:w-[74%] lg:-rotate-2">
+              <img src={visitingCard.front} alt={`${company.name} visiting card, front: RGS logo, Architectural Glass & Facade Systems`} width={1400} height={800} loading="lazy" decoding="async" className="h-auto w-full" />
+              <figcaption className="sr-only">Front</figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl shadow-xl shadow-slate-900/15 ring-1 ring-black/5 dark:ring-white/10 lg:relative lg:z-10 lg:-mt-16 lg:ml-auto lg:w-[74%] lg:rotate-2">
+              <img src={visitingCard.back} alt={`${company.name} visiting card, back: ${company.proprietor}, Proprietor, contact details and areas of expertise`} width={1400} height={800} loading="lazy" decoding="async" className="h-auto w-full" />
+              <figcaption className="sr-only">Back</figcaption>
+            </figure>
+          </div>
+        </div>
       </section>
 
       {/* Capabilities */}
