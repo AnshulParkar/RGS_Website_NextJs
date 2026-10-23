@@ -19,11 +19,11 @@ const projectImages: Record<string, string> = {
   "amanora-mall-pune": "/assets/AmanoraMallPune.png",
 }
 
-/** Owner-supplied visiting card (Oct 2026). Replace the files in public/ to update it. */
+/** Owner-supplied visiting card (Oct 2026, v2). Replace the files in public/ to update it. */
 const visitingCard = {
   pdf: "/downloads/roop-glass-solutions-visiting-card.pdf",
   fileName: "Roop-Glass-Solutions-Visiting-Card.pdf",
-  size: "235 KB",
+  size: "246 KB",
   front: "/assets/visiting-card/visiting-card-front.webp",
   back: "/assets/visiting-card/visiting-card-back.webp",
 }
