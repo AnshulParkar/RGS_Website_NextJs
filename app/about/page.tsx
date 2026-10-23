@@ -1,13 +1,22 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, ExternalLink } from "lucide-react"
+import { ArrowRight, Award, Building2, Check, Clock, ExternalLink, Mail, Map as MapIcon, MapPin, Phone, UserRound, Users } from "lucide-react"
 import { capabilities, company, fullAddress, notableProjects, profiles } from "@/lib/company"
 import { abs, breadcrumbs, jsonLd, orgId } from "@/lib/schema"
+import { PageHero } from "@/components/page-hero"
 
 export const metadata: Metadata = {
   title: { absolute: "About Roop Glass Solutions – 20+ Years in Facades & Glazing" },
   description: "Led by proprietor Shridhar Parkar, Roop Glass Solutions is a Mumbai glazing, facade, cladding and roofing contractor with 20+ years and 100+ clients in Maharashtra.",
   alternates: { canonical: "/about" },
+}
+
+const projectImages: Record<string, string> = {
+  "association-for-research-in-homoeopathy-airoli": "/assets/projects/arh-airoli/arh-entrance-glass-facade.jpg",
+  "global-vipassana-pagoda-gorai": "/assets/Pagoda.png",
+  "nmmc-vashi": "/assets/NMMCVashi.png",
+  "income-tax-building": "/assets/IncomeTaxBuilding.png",
+  "amanora-mall-pune": "/assets/AmanoraMallPune.png",
 }
 
 export default function AboutPage() {
@@ -19,94 +28,133 @@ export default function AboutPage() {
   return (
     <div className="pt-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <header className="py-20 px-4 bg-slate-100 dark:bg-slate-900">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-blue-600 font-medium">About us</p>
-          <h1 className="text-4xl md:text-5xl font-bold mt-2 tracking-tight">About Roop Glass Solutions</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-700 dark:text-slate-300 max-w-3xl">{company.description}</p>
+      <PageHero
+        eyebrow="About us"
+        title={<>About <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 bg-clip-text text-transparent">Roop Glass Solutions</span></>}
+        description={company.description}
+        image="/assets/projects/arh-airoli/arh-entrance-glass-facade.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+      >
+        <div className="flex flex-wrap gap-3">
+          <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-slate-200 backdrop-blur"><strong className="text-white">{company.yearsExperience} years</strong> across Maharashtra</span>
+          <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-slate-200 backdrop-blur"><strong className="text-white">{company.clientsServed}</strong> corporate, public sector &amp; institutional clients</span>
+          <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm text-slate-200 backdrop-blur"><span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />{company.hoursText}</span>
         </div>
-      </header>
+      </PageHero>
 
       {/* Key facts — short, extractable statements */}
-      <section className="max-w-5xl mx-auto px-4 py-14">
-        <h2 className="text-2xl font-bold">Company at a glance</h2>
-        <dl className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">Key facts</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Company at a glance</h2>
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            ["Business", "Architectural glazing, facade engineering, cladding & roofing contractor"],
-            ["Proprietor", company.proprietor],
-            ["Experience", `${company.yearsExperience} years of operational history in Maharashtra`],
-            ["Clients", `${company.clientsServed} corporate, public sector and institutional clients`],
-            ["Service area", company.areaServed.join(", ")],
-            ["Working hours", company.hoursText],
-            ["Phone", company.phone],
-            ["Email", company.email],
-            ["Office", fullAddress],
-          ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-slate-200 dark:border-slate-800 p-5">
-              <dt className="text-sm text-slate-500">{label}</dt>
-              <dd className="mt-1 font-semibold text-slate-900 dark:text-white">{value}</dd>
-            </div>
-          ))}
+            [Building2, "Business", "Architectural glazing, facade engineering, cladding & roofing contractor"],
+            [UserRound, "Proprietor", company.proprietor],
+            [Award, "Experience", `${company.yearsExperience} years of operational history in Maharashtra`],
+            [Users, "Clients", `${company.clientsServed} corporate, public sector and institutional clients`],
+            [MapIcon, "Service area", company.areaServed.join(", ")],
+            [Clock, "Working hours", company.hoursText],
+            [Phone, "Phone", company.phone],
+            [Mail, "Email", company.email],
+            [MapPin, "Office", fullAddress],
+          ].map(([Icon, label, value]) => {
+            const I = Icon as typeof Phone
+            return (
+              <div key={label as string} className="flex gap-4 rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-inset ring-blue-600/10 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-400/20">
+                  <I className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <dt className="text-sm text-slate-500 dark:text-slate-400">{label as string}</dt>
+                  <dd className="mt-0.5 break-words font-semibold text-slate-900 dark:text-white">{value as string}</dd>
+                </div>
+              </div>
+            )
+          })}
         </dl>
       </section>
 
       {/* Capabilities */}
-      <section className="bg-slate-50 dark:bg-slate-900/50 py-14 px-4">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-bold">What we design, fabricate and install</h2>
-          <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-white dark:bg-slate-900">
-                <tr><th scope="col" className="p-4 font-semibold">Service category</th><th scope="col" className="p-4 font-semibold">Work we deliver</th></tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {capabilities.map((group) => (
-                  <tr key={group.category}>
-                    <th scope="row" className="p-4 font-medium align-top whitespace-nowrap">{group.category}</th>
-                    <td className="p-4 text-slate-600 dark:text-slate-300">{group.items.join(", ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <section className="border-y border-slate-200/80 bg-white/60 py-16 dark:border-slate-800 dark:bg-slate-900/40 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">Capabilities</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">What we design, fabricate and install</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {capabilities.map((group, n) => (
+              <div key={group.category} className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-bold tabular-nums text-blue-600 dark:text-blue-400">{String(n + 1).padStart(2, "0")}</span>
+                  <h3 className="font-bold text-slate-900 dark:text-white">{group.category}</h3>
+                </div>
+                <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Notable projects */}
-      <section className="max-w-5xl mx-auto px-4 py-14">
-        <h2 className="text-2xl font-bold">Notable projects</h2>
-        <ul className="mt-6 grid md:grid-cols-2 gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">Selected work</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Notable projects</h2>
+          </div>
+          <Link href="/projects" className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200">See all projects <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </div>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {notableProjects.map((project) => (
             <li key={project.name}>
-              <Link href={`/projects/${project.slug}`} className="group block h-full rounded-xl border border-slate-200 dark:border-slate-800 p-5 hover:border-blue-500 transition-colors">
-                <p className="font-semibold group-hover:text-blue-600">{project.name}</p>
-                <p className="text-sm text-slate-500">{project.location}</p>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{project.scope}</p>
+              <Link href={`/projects/${project.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-900/10 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/50">
+                {projectImages[project.slug] && (
+                  <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                    <img src={projectImages[project.slug]} alt="" loading="lazy" decoding="async" className="motion-zoom h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                )}
+                <div className="p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">{project.location}</p>
+                  <p className="mt-1.5 font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-300">{project.name}</p>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{project.scope}</p>
+                </div>
               </Link>
             </li>
           ))}
         </ul>
-        <Link href="/projects" className="mt-6 inline-flex items-center gap-2 font-semibold text-blue-600">See all projects <ArrowRight className="h-4 w-4" /></Link>
       </section>
 
       {/* Third-party profiles */}
-      <section className="max-w-5xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold">Find Roop Glass Solutions online</h2>
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Find Roop Glass Solutions online</h2>
         <p className="mt-2 text-slate-600 dark:text-slate-300">Our verified business listings and project video channel.</p>
-        <ul className="mt-5 grid sm:grid-cols-2 gap-3">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {profiles.map((profile) => (
             <li key={profile.name}>
-              <a href={profile.url} target="_blank" rel="noopener" className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 p-4 hover:border-blue-500 transition-colors">
-                <span><span className="font-semibold">{profile.name}</span><span className="block text-sm text-slate-500">{profile.label}</span></span>
-                <ExternalLink className="h-4 w-4 text-slate-400" />
+              <a href={profile.url} target="_blank" rel="noopener" className="group flex h-full items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm transition-colors hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/50">
+                <span><span className="font-semibold text-slate-900 dark:text-white">{profile.name}</span><span className="block text-sm text-slate-500 dark:text-slate-400">{profile.label}</span></span>
+                <ExternalLink className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-blue-600" aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
-        <div className="mt-10 rounded-2xl bg-blue-50 dark:bg-slate-900 p-8">
-          <h2 className="text-2xl font-bold">Work with us</h2>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">Tell us about your building and the glazing, facade, cladding or roofing work you need.</p>
-          <Link href="/contact" className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-600">Send an inquiry <ArrowRight className="h-4 w-4" /></Link>
+
+        <div className="relative isolate mt-14 overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:px-16">
+          <div aria-hidden="true" className="page-hero-grid absolute inset-0 -z-10" />
+          <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-blue-600/30 blur-3xl" />
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-extrabold tracking-tight">Work with us</h2>
+            <p className="mt-3 text-lg leading-8 text-slate-300">Tell us about your building and the glazing, facade, cladding or roofing work you need.</p>
+          </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-blue-50">Send an inquiry <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <a href={`tel:${company.phoneE164}`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 px-6 py-3.5 font-semibold transition hover:-translate-y-0.5 hover:bg-white/10"><Phone className="h-4 w-4" aria-hidden="true" /> {company.phone}</a>
+          </div>
         </div>
       </section>
     </div>

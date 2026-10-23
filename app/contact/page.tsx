@@ -2,10 +2,57 @@ import { ContactForm } from "@/components/contact-form"
 import { Card, CardContent } from "@/components/ui/card"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { company, fullAddress } from "@/lib/company"
-import { LightDecor } from "@/components/light-decor"
+import { PageHero } from "@/components/page-hero"
 
-export const metadata = { title: "Contact – Facade, Glazing & Roofing Inquiries", alternates: { canonical: "/contact" }, description: "Contact Roop Glass Solutions, Mumbai, for glass facade, structural glazing, ACP and stone cladding, glass railing, partition and roofing inquiries. Call +91 93200 08279, Mon–Sat 9 AM–7 PM." }
+export const metadata = {
+  title: "Contact – Facade, Glazing & Roofing Inquiries",
+  alternates: { canonical: "/contact" },
+  description: `Contact Roop Glass Solutions, Mumbai, for glass facade, structural glazing, ACP and stone cladding, glass railing, partition and roofing inquiries. Call ${company.phone}, ${company.hoursText.toLowerCase()}.`,
+}
+
+const details = [
+  { icon: Phone, title: "Phone", body: <a className="hover:text-blue-700 dark:hover:text-blue-300" href={`tel:${company.phoneE164}`}>{company.phone}</a> },
+  { icon: Mail, title: "Email", body: <a className="break-all hover:text-blue-700 dark:hover:text-blue-300" href={`mailto:${company.email}`}>{company.email}</a> },
+  { icon: MapPin, title: "Office", body: <p>{fullAddress}</p> },
+  { icon: Clock, title: "Working hours", body: <p>{company.hoursText}</p> },
+]
 
 export default function ContactPage() {
-  return <div className="min-h-screen pt-16"><section className="relative overflow-hidden py-20 px-4 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"><LightDecor shards beam /><div className="relative z-10 max-w-4xl mx-auto text-center"><h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">Contact Roop Glass Solutions</h1><p className="text-lg text-slate-600 dark:text-slate-300">For commercial glass, facade, cladding, railing and project inquiries.</p></div></section><section className="py-16 px-4"><div className="max-w-6xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-8"><div className="space-y-4"><Card><CardContent className="p-6 flex gap-4"><Phone className="text-blue-600" /><div><h2 className="font-semibold">Phone</h2><a className="text-slate-600 hover:text-blue-600" href="tel:+919320008279">+91 9320008279</a></div></CardContent></Card><Card><CardContent className="p-6 flex gap-4"><Mail className="text-blue-600" /><div><h2 className="font-semibold">Email</h2><a className="text-slate-600 hover:text-blue-600" href="mailto:info.roopglass@gmail.com">info.roopglass@gmail.com</a></div></CardContent></Card><Card><CardContent className="p-6 flex gap-4"><MapPin className="text-blue-600 shrink-0" /><div><h2 className="font-semibold">Office</h2><p className="text-slate-600">{fullAddress}</p></div></CardContent></Card><Card><CardContent className="p-6 flex gap-4"><Clock className="text-blue-600 shrink-0" /><div><h2 className="font-semibold">Working hours</h2><p className="text-slate-600">{company.hoursText}</p></div></CardContent></Card></div><Card className="light-gradient-border bg-white/70"><CardContent className="p-6 md:p-8"><h2 className="text-2xl font-bold mb-2">Send an inquiry</h2><p className="text-slate-600 mb-7">Tell us about your commercial project or question.</p><ContactForm /></CardContent></Card></div></section></div>
+  return (
+    <div className="min-h-screen pt-16">
+      <PageHero
+        eyebrow="Contact us"
+        title="Contact Roop Glass Solutions"
+        description="For commercial glass, facade, cladding, railing, roofing and project inquiries."
+        image="/assets/projects/arh-airoli/arh-glazed-corridor.jpg"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+      />
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="space-y-4">
+            {details.map(({ icon: Icon, title, body }) => (
+              <Card key={title} className="border-slate-200/80 bg-white/80 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+                <CardContent className="flex gap-4 p-6">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-inset ring-blue-600/10 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-400/20">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-semibold text-slate-900 dark:text-white">{title}</h2>
+                    <div className="mt-0.5 text-slate-600 dark:text-slate-400">{body}</div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <Card className="light-gradient-border bg-white/70 dark:bg-slate-900/60">
+            <CardContent className="p-6 md:p-8">
+              <h2 className="mb-2 text-2xl font-bold">Send an inquiry</h2>
+              <p className="mb-7 text-slate-600 dark:text-slate-400">Tell us about your commercial project or question.</p>
+              <ContactForm />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+    </div>
+  )
 }

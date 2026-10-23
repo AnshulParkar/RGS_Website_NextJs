@@ -3,6 +3,7 @@ import Link from "next/link"
 import { CatalogBrowser } from "@/components/catalog-browser"
 import { contentStore } from "@/lib/supabase"
 import { breadcrumbs, jsonLd } from "@/lib/schema"
+import { PageHero } from "@/components/page-hero"
 
 export const dynamic = "force-dynamic"
 export const revalidate = 0
@@ -22,15 +23,13 @@ export default async function CatalogPage({ searchParams }: { searchParams?: { c
   return (
     <div className="pt-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([{ name: "Home", path: "/" }, { name: "Services catalog", path: "/catalog" }]))} />
-      <header className="py-20 px-4 bg-slate-100 dark:bg-slate-900">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-blue-600 font-medium">Services catalog</p>
-          <h1 className="text-4xl md:text-5xl font-bold mt-2">Glazing, facade, cladding and roofing services</h1>
-          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
-            Everything Roop Glass Solutions designs, fabricates and installs — from structural glazing and curtain walls to ACP cladding, glass railings, glass flooring, polycarbonate domes and metal roofing. Each requirement is reviewed for the individual project.
-          </p>
-        </div>
-      </header>
+      <PageHero
+        eyebrow="Services catalog"
+        title="Glazing, facade, cladding and roofing services"
+        image="/assets/hero/hero-acp-cladding.webp"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
+        description={<>Everything Roop Glass Solutions designs, fabricates and installs — from structural glazing and curtain walls to ACP cladding, glass railings, glass flooring, polycarbonate domes and metal roofing. Each requirement is reviewed for the individual project.</>}
+      />
       <section className="max-w-7xl mx-auto px-4 pt-14 grid md:grid-cols-2 gap-5">
         {[
           { href: "/roofing", label: "Roofing systems", text: "Polycarbonate domes, skylights, metal roofing sheets, glass canopies and roof frameworks.", image: "/assets/projects/arh-airoli/arh-skylight-dome.jpg" },

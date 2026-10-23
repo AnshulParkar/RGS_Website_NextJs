@@ -449,7 +449,7 @@ html {
 }
 
 /* Inner-page headers (About, Catalog, Projects, Insights…): grid + colour wash */
-:root:not(.dark) main > .pt-16 > header:first-of-type {
+:root:not(.dark) main > .pt-16 > header:first-of-type:not(.page-hero) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -462,7 +462,7 @@ html {
   background-size: auto, auto, 44px 44px, 44px 44px;
   border-bottom: 1px solid rgba(191, 219, 254, 0.8);
 }
-:root:not(.dark) main > .pt-16 > header:first-of-type::after {
+:root:not(.dark) main > .pt-16 > header:first-of-type:not(.page-hero)::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -477,5 +477,41 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .light-orb, .light-decor-beam, .glass-shard, .glass-shard::after, .text-brand-gradient,
-  :root:not(.dark) main > .pt-16 > header:first-of-type::after { animation: none; }
+  :root:not(.dark) main > .pt-16 > header:first-of-type:not(.page-hero)::after { animation: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   PAGE HERO + INSIGHTS
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Blueprint grid used inside the dark <PageHero /> band */
+.page-hero-grid {
+  background-image:
+    linear-gradient(rgba(148, 197, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 197, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 70% 0%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 90% at 70% 0%, #000 30%, transparent 80%);
+}
+
+/* Reading progress bar on Insight articles */
+.reading-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+}
+
+/* Article typography: first paragraph reads as a lead */
+.article-body > p:first-child {
+  font-size: 1.125rem;
+  line-height: 1.875rem;
+  color: rgb(51 65 85);
+}
+@media (min-width: 640px) {
+  .article-body > p:first-child { font-size: 1.25rem; line-height: 2rem; }
+}
+.dark .article-body > p:first-child { color: rgb(226 232 240); }
+
+/* Card image zoom that respects reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .motion-zoom { transform: none !important; }
 }
