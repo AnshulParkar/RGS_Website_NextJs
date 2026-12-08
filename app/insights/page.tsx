@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic"
 export const revalidate = 0
 
 export const metadata = {
-  title: "Insights – Glass Facade, Cladding & Roofing Guides",
+  title: "Insights: Facade, Glazing & Roofing Guides",
   alternates: { canonical: "/insights" },
   description: "Practical guides on glass facades, structural glazing, cladding and roofing for commercial and institutional buildings, from Roop Glass Solutions, Mumbai.",
 }
@@ -109,7 +109,7 @@ export default async function InsightsPage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {systems.map((system) => (
               <Link key={system.href} href={system.href} className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-slate-900 p-6 text-white shadow-lg shadow-slate-900/10 sm:aspect-[3/4]">
-                <img src={system.image} alt="" loading="lazy" decoding="async" className="motion-zoom absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
+                <img src={system.image} alt={`${system.label} – ${system.text}`} loading="lazy" decoding="async" className="motion-zoom absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
                 <div className="relative">
                   <h3 className="text-lg font-bold">{system.label}</h3>

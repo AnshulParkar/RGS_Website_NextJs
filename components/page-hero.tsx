@@ -11,6 +11,8 @@ type PageHeroProps = {
   description?: ReactNode
   /** Background photograph (kept subtle behind a dark gradient). */
   image?: string
+  /** Alt text for the background photograph; defaults to the eyebrow / string title. */
+  imageAlt?: string
   breadcrumbs?: Crumb[]
   /** Extra content under the description: chips, stats, buttons. */
   children?: ReactNode
@@ -26,14 +28,14 @@ type PageHeroProps = {
  * brand reads the same in light and dark themes: architectural photo, blueprint grid,
  * a soft blue/cyan glow and a fine glass-edge highlight along the bottom.
  */
-export function PageHero({ eyebrow, title, description, image, breadcrumbs, children, align = "left", size = "md", overlap = false, className }: PageHeroProps) {
+export function PageHero({ eyebrow, title, description, image, imageAlt, breadcrumbs, children, align = "left", size = "md", overlap = false, className }: PageHeroProps) {
   const centered = align === "center"
   return (
     <header className={cn("page-hero relative isolate -mt-16 overflow-hidden bg-slate-950 text-white", className)}>
       {image && (
         <img
           src={image}
-          alt=""
+          alt={imageAlt ?? (typeof title === "string" ? title : eyebrow ?? "Glass facade and glazing work by Roop Glass Solutions")}
           aria-hidden="true"
           className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30"
           loading="eager"

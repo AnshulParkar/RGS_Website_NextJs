@@ -5,6 +5,10 @@ export const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${site
 export const orgId = `${siteUrl}/#organization`
 export const websiteId = `${siteUrl}/#website`
 
+/** Organization node usable on any page (author / publisher / provider / creator). Carries name + url inline so
+ * validators do not need to resolve the @id against the site-wide graph in a separate script tag. */
+export const orgRef = () => ({ "@type": "Organization", "@id": orgId, name: company.name, url: siteUrl, logo: { "@type": "ImageObject", url: abs(company.logo) } })
+
 /** Site-wide graph: business entity (local business + roofing/general contractor) and website. */
 export function siteGraph() {
   return {

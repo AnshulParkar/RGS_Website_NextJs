@@ -117,7 +117,8 @@ export function HeroSection() {
         >
           <img
             src={s.image}
-            alt={i === currentSlide ? s.imageAlt : ""}
+            alt={s.imageAlt}
+            aria-hidden={i === currentSlide ? undefined : true}
             className="w-full h-full object-cover"
             loading={i === 0 ? "eager" : "lazy"}
             decoding="async"

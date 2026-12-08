@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowRight, Phone } from "lucide-react"
 import { contentStore } from "@/lib/supabase"
 import { company } from "@/lib/company"
-import { abs, breadcrumbs, faqSchema, jsonLd, orgId } from "@/lib/schema"
+import { abs, breadcrumbs, faqSchema, jsonLd, orgRef } from "@/lib/schema"
 import { YouTubeEmbed } from "@/components/youtube-embed"
 import { FaqList } from "@/components/faq-section"
 
@@ -75,7 +75,7 @@ export default async function RoofingPage() {
       name: "Roofing systems – polycarbonate domes, skylights and metal roofing",
       serviceType: "Roofing contractor",
       url: abs("/roofing"),
-      provider: { "@id": orgId },
+      provider: orgRef(),
       areaServed: company.areaServed,
       hasOfferCatalog: {
         "@type": "OfferCatalog",

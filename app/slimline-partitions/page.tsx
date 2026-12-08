@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, BookOpen, Phone } from "lucide-react"
 import { company } from "@/lib/company"
-import { abs, breadcrumbs, faqSchema, jsonLd, orgId } from "@/lib/schema"
+import { abs, breadcrumbs, faqSchema, jsonLd, orgRef } from "@/lib/schema"
 import { SLIMLINE_CATEGORY, slimlineFamilies, slimlineSeries } from "@/lib/slimline"
 import { SlimlineSeriesCard } from "@/components/slimline-series-card"
 import { FaqList } from "@/components/faq-section"
@@ -54,7 +54,7 @@ export default function SlimlinePage() {
       name: "Aluminium glass slimline partitions and systems",
       serviceType: "Aluminium glass partitions, sliding doors and windows",
       url: abs("/slimline-partitions"),
-      provider: { "@id": orgId },
+      provider: orgRef(),
       areaServed: company.areaServed,
       hasOfferCatalog: {
         "@type": "OfferCatalog",

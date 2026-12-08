@@ -3,7 +3,8 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { contentStore } from "@/lib/supabase"
 import { company } from "@/lib/company"
-import { abs, breadcrumbs, jsonLd, orgId } from "@/lib/schema"
+import { abs, breadcrumbs, jsonLd, orgRef } from "@/lib/schema"
+import { metaDescription, pageTitle } from "@/lib/seo"
 import { knownYouTubeVideos, toProjectVideo } from "@/lib/video"
 import { YouTubeEmbed } from "@/components/youtube-embed"
 
@@ -14,8 +15,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const image = project.imageUrl || project.gallery[0]
   const description = project.excerpt.length < 110 ? `${project.excerpt} A ${company.name} project — glazing, facade, cladding and roofing contractor, Mumbai.` : project.excerpt
   return {
-    title,
-    description,
+    title: pageTitle(title),
+    description: metaDescription(description),
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: { type: "article", title, description: project.excerpt, url: `/projects/${project.slug}`, images: image ? [{ url: image, alt: project.name }] : undefined },
     twitter: { card: "summary_large_image", title, description: project.excerpt, images: image ? [image] : undefined },
@@ -61,7 +62,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
       url: abs(`/projects/${project.slug}`),
       image: images.map(abs),
       locationCreated: { "@type": "Place", name: project.location, address: { "@type": "PostalAddress", addressLocality: project.location, addressRegion: "Maharashtra", addressCountry: "IN" } },
-      creator: { "@id": orgId },
+      creator: orgRef(),
       about: related.map((service) => ({ "@type": "Service", name: service.name, url: abs(`/catalog/${service.slug}`) })),
       ...(project.completedAt ? { dateCreated: project.completedAt } : {}),
       video: videos.map((video, index) =>

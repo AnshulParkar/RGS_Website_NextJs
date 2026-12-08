@@ -161,7 +161,7 @@ export default function AboutPage() {
               <Link href={`/projects/${project.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-900/10 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-blue-500/50">
                 {projectImages[project.slug] && (
                   <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    <img src={projectImages[project.slug]} alt="" loading="lazy" decoding="async" className="motion-zoom h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={projectImages[project.slug]} alt={`${project.name}, ${project.location} – ${project.scope}`} loading="lazy" decoding="async" className="motion-zoom h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                 )}
                 <div className="p-5">

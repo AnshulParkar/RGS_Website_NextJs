@@ -3,7 +3,8 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { contentStore } from "@/lib/supabase"
 import { company } from "@/lib/company"
-import { abs, breadcrumbs, jsonLd, orgId } from "@/lib/schema"
+import { abs, breadcrumbs, jsonLd, orgRef } from "@/lib/schema"
+import { metaDescription, pageTitle } from "@/lib/seo"
 import { seriesByService, slimlineSeries } from "@/lib/slimline"
 import { SlimlineSeriesCard } from "@/components/slimline-series-card"
 
@@ -11,10 +12,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const service = (await contentStore.services()).find((item) => item.slug === params.slug)
   if (!service) return {}
   const title = `${service.name} in Mumbai`
-  const description = `${service.excerpt} Delivered by Roop Glass Solutions across Mumbai, Navi Mumbai, Thane and Pune.`.slice(0, 200)
+  const description = `${service.excerpt} Delivered by Roop Glass Solutions across Mumbai, Navi Mumbai, Thane and Pune.`
   return {
-    title,
-    description,
+    title: pageTitle(title),
+    description: metaDescription(description),
     alternates: { canonical: `/catalog/${service.slug}` },
     openGraph: { title, description: service.excerpt, url: `/catalog/${service.slug}`, images: service.imageUrl ? [{ url: service.imageUrl, alt: service.name }] : undefined },
     twitter: { card: "summary_large_image", title, description: service.excerpt, images: service.imageUrl ? [service.imageUrl] : undefined },
@@ -45,7 +46,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
       description: service.description,
       url: abs(`/catalog/${service.slug}`),
       image: service.imageUrl ? abs(service.imageUrl) : undefined,
-      provider: { "@id": orgId },
+      provider: orgRef(),
       areaServed: company.areaServed.map((name) => ({ "@type": name === "Maharashtra" ? "State" : "City", name })),
     },
   ]

@@ -4,7 +4,8 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { CallPopup } from "@/components/call-popup"
+// Call popup disabled (Oct 2026) — modal interstitial hurt UX/SEO. Re-enable by restoring this import and <CallPopup /> below.
+// import { CallPopup } from "@/components/call-popup"
 import { company, siteUrl } from "@/lib/company"
 import { jsonLd, siteGraph } from "@/lib/schema"
 import Script from "next/script"
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <div className="min-h-screen bg-slate-50 light-canvas dark:bg-slate-950">
-            <CallPopup />
+            {/* <CallPopup /> */}
             <Navbar />
             <main>{children}</main>
             <Footer />

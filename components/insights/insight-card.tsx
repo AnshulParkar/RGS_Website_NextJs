@@ -33,7 +33,7 @@ function Cover({ post, className, sizes = "small" }: { post: Card; className?: s
     return (
       <img
         src={post.coverImage}
-        alt=""
+        alt={post.title}
         loading="lazy"
         decoding="async"
         className={cn("motion-zoom h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]", className)}

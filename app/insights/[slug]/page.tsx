@@ -4,8 +4,9 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, CalendarDays, Clock, ListOrdered, MessageCircle, Phone } from "lucide-react"
 import { contentStore } from "@/lib/supabase"
 import { company } from "@/lib/company"
-import { abs, breadcrumbs, faqSchema, jsonLd, orgId } from "@/lib/schema"
+import { abs, breadcrumbs, faqSchema, jsonLd, orgRef } from "@/lib/schema"
 import { toCard } from "@/lib/insights-meta"
+import { metaDescription, pageTitle } from "@/lib/seo"
 import { Markdown, extractHeadings } from "@/components/markdown"
 import { PageHero } from "@/components/page-hero"
 import { InsightCard, TopicBadge } from "@/components/insights/insight-card"
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const post = (await contentStore.posts()).find((item) => item.slug === params.slug)
   if (!post) return {}
   return {
-    title: { absolute: `${post.title} | Roop Glass Solutions` },
-    description: post.excerpt,
+    title: pageTitle(post.title),
+    description: metaDescription(post.excerpt),
     alternates: { canonical: `/insights/${post.slug}` },
     openGraph: { type: "article", title: post.title, description: post.excerpt, url: `/insights/${post.slug}`, publishedTime: post.publishedAt || undefined, images: post.coverImage ? [post.coverImage] : undefined },
     twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: post.coverImage ? [post.coverImage] : undefined },
@@ -69,8 +70,8 @@ export default async function InsightPage({ params }: { params: { slug: string }
       dateModified: post.publishedAt || undefined,
       wordCount: words,
       mainEntityOfPage: url,
-      author: { "@id": orgId },
-      publisher: { "@id": orgId },
+      author: orgRef(),
+      publisher: orgRef(),
     },
     ...(faqs.length ? [faqSchema(faqs)] : []),
   ]
@@ -90,7 +91,7 @@ export default async function InsightPage({ params }: { params: { slug: string }
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white p-1.5 ring-2 ring-white/20">
-                <img src="/favicon.png" alt="" className="h-full w-full object-contain" />
+                <img src="/favicon.png" alt={`${company.name} logo`} className="h-full w-full object-contain" />
               </span>
               <div className="leading-tight">
                 <p className="font-semibold text-white">{company.name}</p>
@@ -151,7 +152,7 @@ export default async function InsightPage({ params }: { params: { slug: string }
 
               {/* Closing CTA */}
               <section className="relative isolate mt-16 overflow-hidden rounded-3xl bg-slate-950 p-8 text-white sm:p-10">
-                {post.coverImage && <img src={post.coverImage} alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-20" />}
+                {post.coverImage && <img src={post.coverImage} alt={post.title} aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-20" />}
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-slate-950 via-slate-950/90 to-blue-950/80" />
                 <div aria-hidden="true" className="page-hero-grid absolute inset-0 -z-10" />
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-cyan-300">Planning a project?</p>
@@ -170,7 +171,7 @@ export default async function InsightPage({ params }: { params: { slug: string }
               {/* Publisher box */}
               <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/60 sm:flex-row sm:items-start">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-950 p-2.5">
-                  <img src="/favicon.png" alt="" className="h-full w-full object-contain" />
+                  <img src="/favicon.png" alt={`${company.name} logo`} className="h-full w-full object-contain" />
                 </span>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Published by</p>
